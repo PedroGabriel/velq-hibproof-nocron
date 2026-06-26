@@ -1,0 +1,31 @@
+{
+  "app": "hibnocron",
+  "env": "prod",
+  "compatibility_date": "2026-06-08",
+  "routes": ["hibnocron.velq.dev"],
+  "build": {
+    "rootfs_from": "laravel",
+    "php": "8.5",
+    "command": "composer install --no-dev -o"
+  },
+  "bindings": {
+    "database": { "binding": "DB" },
+    "kv": { "binding": "KV", "scope": "hibnocron-prod" },
+    "files": { "binding": "BUCKET", "scope": "hibnocron-prod" }
+  },
+  "vars": {
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "BROADCAST_CONNECTION": "pusher",
+    "MAIL_MAILER": "smtp",
+    "QUEUE_CONNECTION": "database",
+    "CACHE_STORE": "velqkv",
+    "SESSION_DRIVER": "database",
+    "LOG_CHANNEL": "stderr",
+    "MAIL_FROM_ADDRESS": "noreply@mpmulti.com.br"
+  },
+  "secrets": ["APP_KEY"],
+  "sending": { "enabled": true, "domain": "mpmulti.com.br" },
+  "migrate": { "on_deploy": true, "strategy": "expand-contract" },
+  "resources": { "mem_mb": 320, "workers": 1, "keep_warm": false }
+}
